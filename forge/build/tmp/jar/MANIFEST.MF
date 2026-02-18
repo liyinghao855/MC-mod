@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Specification-Title: Template Mod
+Specification-Vendor: Template Author
+Specification-Version: 1
+Implementation-Title: forge
+Implementation-Version: 1.0.0-template-1.20.1
+Implementation-Vendor: Template Author
+MixinConfigs: template_mod.mixins.json
+
