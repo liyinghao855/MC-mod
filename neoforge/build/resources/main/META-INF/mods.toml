@@ -1,0 +1,26 @@
+# NeoForge 1.20.1 模组元数据（与 Forge 47 共用 mods.toml 格式）
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "MIT"
+
+[[mods]]
+modId = "template_mod"
+version = "1.0.0-template-1.20.1"
+displayName = "站锻造台，给我飞起来"
+authors = "liyinghao558"
+description = '''站在锻造台上时获得飞行能力'''
+logoFile = "assets/template_mod/icon.png"
+
+[[dependencies.template_mod]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.template_mod]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.21)"
+ordering = "NONE"
+side = "BOTH"

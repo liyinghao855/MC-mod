@@ -1,15 +1,8 @@
- architectury {
-    common("fabric", "forge")
+architectury {
+	// 公共层下发到 Fabric 与 NeoForge/Forge（1.20.1 三个平台的 Loom 变体都是 forge/fabric）
+	common("fabric", "forge")
 }
 
 dependencies {
-    // Architectury API（作为 mod 依赖以启用 Loom 重映射）
-    modImplementation("dev.architectury:architectury:9.2.14")
-    compileOnly("net.fabricmc:fabric-loader:${project.loader_version}")
-}
- 
-sourceSets {
-    main {
-        // 无特殊排除设置
-    }
+	// 仅依赖原版 API，不依赖任何加载器 API
 }
