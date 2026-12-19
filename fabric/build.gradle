@@ -76,14 +76,3 @@ components.java {
 		skip()
 	}
 }
-
-sourceSets {
-	main {
-		resources {
-			// 公共资源由 common 模块通过 shadow 合并
-			exclude 'pack.mcmeta'
-			exclude 'template_mod.mixins.json'
-			exclude 'assets/**'
-		}
-	}
-}

@@ -1,7 +1,7 @@
-// 根项目配置 - 多模块项目（Fabric / NeoForge / Forge，Minecraft 1.21.1）
+// 根项目配置 - 多模块项目（Fabric / NeoForge / Forge，Minecraft 1.20.1）
 plugins {
 	id 'architectury-plugin' version '3.4.164'
-	id 'dev.architectury.loom' version '1.7.416' apply false
+	id 'dev.architectury.loom' version '1.6.402' apply false
 }
 
 architectury {
@@ -13,15 +13,15 @@ allprojects {
 	apply plugin: 'architectury-plugin'
 
 	group = maven_group
-	version = project.mod_version
+	version = "${mod_version}-template-${minecraft_version}"
 
 	repositories {
 		maven { url = 'https://maven.architectury.dev/' }
 		maven { url = 'https://maven.fabricmc.net/' }
 		maven { url = 'https://maven.minecraftforge.net/' }
-		maven { url = 'https://maven.neoforged.net/releases/' }
 		// NeoForge Maven 镜像（官方域在部分网络下不可达）
 		maven { url = 'https://maven.creeperhost.net/' }
+		maven { url = 'https://maven.neoforged.net/releases/' }
 		maven { url = 'https://mirrors.hit.edu.cn/bmclapi/' }
 		maven { url = 'https://maven.shedaniel.me/' }
 		maven { url = 'https://maven.terraformersmc.com/' }
@@ -51,24 +51,24 @@ allprojects {
 		mavenCentral()
 	}
 
-	// 1.21.1 使用 Java 21
+	// 1.20.1 使用 Java 17（JDK 21 会触发 Architectury Transformer 崩溃）
 	tasks.withType(JavaCompile).configureEach {
 		options.encoding = 'UTF-8'
-		options.release = 21
+		options.release = 17
 	}
 
 	java {
 		toolchain {
-			languageVersion = JavaLanguageVersion.of(21)
+			languageVersion = JavaLanguageVersion.of(17)
 		}
 		withSourcesJar()
 	}
 
 	// toolchain 默认只影响编译任务；runClient/runServer 属于 JavaExec，
-	// 必须同样绑定 Java 21，否则 1.21.1 + Architectury Transformer 会崩溃。
+	// 必须同样绑定 Java 17，保证开发运行环境一致。
 	tasks.withType(JavaExec).configureEach {
 		javaLauncher = javaToolchains.launcherFor {
-			languageVersion = JavaLanguageVersion.of(21)
+			languageVersion = JavaLanguageVersion.of(17)
 		}
 		// 设置运行游戏时的玩家名称
 		systemProperty 'minecraft.username', rootProject.properties.getOrDefault('minecraft_username', 'Player')

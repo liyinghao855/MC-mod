@@ -1,6 +1,6 @@
 package com.liyinghao558.template;
 
-import net.neoforged.fml.common.Mod;
+import net.minecraftforge.fml.common.Mod;
 
 @Mod(TemplateMod.MOD_ID)
 public class TemplateMod {

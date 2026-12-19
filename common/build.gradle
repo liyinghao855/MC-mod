@@ -1,8 +1,8 @@
 architectury {
-	// 公共层同时下发到三个加载器
-	common("fabric", "neoforge", "forge")
+	// 公共层下发到 Fabric 与 NeoForge/Forge（1.20.1 三个平台的 Loom 变体都是 forge/fabric）
+	common("fabric", "forge")
 }
 
 dependencies {
-	// 仅依赖原版 API，不依赖任何加载器/Architectury API
+	// 仅依赖原版 API，不依赖任何加载器 API
 }

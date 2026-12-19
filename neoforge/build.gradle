@@ -4,10 +4,13 @@ plugins {
 
 architectury {
 	platformSetupLoomIde()
-	neoForge()
+	forge()
 }
 
 loom {
+	forge {
+		mixinConfig "template_mod.mixins.json"
+	}
 	runs {
 		client {
 			client()
@@ -28,16 +31,16 @@ configurations {
 	shadowCommon // Don't use shadow from the shadow plugin since it conflicts with Loom.
 	compileClasspath.extendsFrom common
 	runtimeClasspath.extendsFrom common
-	developmentNeoForge.extendsFrom common
+	developmentForge.extendsFrom common
 }
 
 dependencies {
-	// NeoForge 平台
-	neoForge "net.neoforged:neoforge:${project.neoforge_version}"
+	// NeoForge 1.20.1 通过 net.neoforged:forge 发布，与 Forge 47 使用同一套 API/启动器
+	forge "net.neoforged:forge:${rootProject.minecraft_version}-${project.neoforge_version}"
 
 	// Common 模块
 	common(project(path: ":common", configuration: "namedElements")) { transitive false }
-	shadowCommon(project(path: ":common", configuration: "transformProductionNeoForge")) { transitive false }
+	shadowCommon(project(path: ":common", configuration: "transformProductionForge")) { transitive false }
 }
 
 shadowJar {
@@ -81,9 +84,10 @@ jar {
 tasks.named('processResources', ProcessResources).configure {
 	def replaceProperties = [
 		minecraft_version: rootProject.minecraft_version,
-		minecraft_version_range: '[1.21.1,1.22)',
+		minecraft_version_range: '[1.20.1,1.21)',
 		neoforge_version: project.neoforge_version,
-		neoforge_version_range: '[21.1,)',
+		neoforge_version_range: '[47,)',
+		loader_version_range: '[47,)',
 		mod_id: 'template_mod',
 		mod_name: '站锻造台，给我飞起来',
 		mod_version: project.version,
@@ -93,7 +97,7 @@ tasks.named('processResources', ProcessResources).configure {
 
 	inputs.properties replaceProperties
 
-	filesMatching(['META-INF/neoforge.mods.toml']) {
+	filesMatching(['META-INF/mods.toml']) {
 		expand replaceProperties
 	}
 }
@@ -108,16 +112,5 @@ sourcesJar {
 components.java {
 	withVariantsFromConfiguration(project.configurations.shadowRuntimeElements) {
 		skip()
-	}
-}
-
-sourceSets {
-	main {
-		resources {
-			// 公共资源由 common 模块通过 shadow 合并
-			exclude 'pack.mcmeta'
-			exclude 'template_mod.mixins.json'
-			exclude 'assets/**'
-		}
 	}
 }
