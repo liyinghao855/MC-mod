@@ -1,4 +1,4 @@
-package com.liyinghao558.template;
+package com.liyinghao558.template.common;
 
 /**
  * 三个加载器（Fabric / NeoForge / Forge）共用的常量。

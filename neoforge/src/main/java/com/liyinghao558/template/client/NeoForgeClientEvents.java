@@ -1,7 +1,7 @@
 package com.liyinghao558.template.client;
 
-import com.liyinghao558.template.SmithingTableFlight;
-import com.liyinghao558.template.TemplateConstants;
+import com.liyinghao558.template.common.SmithingTableFlight;
+import com.liyinghao558.template.common.TemplateConstants;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;

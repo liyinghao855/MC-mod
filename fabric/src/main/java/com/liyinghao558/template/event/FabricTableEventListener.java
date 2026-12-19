@@ -1,6 +1,6 @@
 package com.liyinghao558.template.event;
 
-import com.liyinghao558.template.SmithingTableFlight;
+import com.liyinghao558.template.common.SmithingTableFlight;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;

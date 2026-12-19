@@ -1,5 +1,6 @@
 package com.liyinghao558.template;
 
+import com.liyinghao558.template.common.TemplateConstants;
 import com.liyinghao558.template.event.FabricTableEventListener;
 
 import net.fabricmc.api.ModInitializer;

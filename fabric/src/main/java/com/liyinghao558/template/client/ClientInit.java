@@ -1,7 +1,7 @@
 package com.liyinghao558.template.client;
 
-import com.liyinghao558.template.SmithingTableFlight;
-import com.liyinghao558.template.TemplateConstants;
+import com.liyinghao558.template.common.SmithingTableFlight;
+import com.liyinghao558.template.common.TemplateConstants;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;

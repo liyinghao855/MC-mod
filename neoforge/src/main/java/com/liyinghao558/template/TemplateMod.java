@@ -1,5 +1,7 @@
 package com.liyinghao558.template;
 
+import com.liyinghao558.template.common.TemplateConstants;
+
 import net.minecraftforge.fml.common.Mod;
 
 @Mod(TemplateMod.MOD_ID)

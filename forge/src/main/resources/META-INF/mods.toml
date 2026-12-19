@@ -1,26 +1,25 @@
-# Forge Mods.toml 配置文件（Forge 1.21.1）
+# Forge Mods.toml 配置文件
 modLoader = "javafml"
-loaderVersion = "${loader_version_range}"
+loaderVersion = "[47,)"
 license = "MIT"
 
 [[mods]]
-modId = "${mod_id}"
+modId = "template_mod"
 version = "${mod_version}"
-displayName = "${mod_name}"
-authors = "${mod_authors}"
-description = '''${mod_description}'''
-logoFile = "assets/template_mod/icon.png"
+displayName = "站锻造台，给我飞起来"
+authors = "liyinghao558"
+description = '''站在锻造台上时获得飞行能力'''
 
-[[dependencies.${mod_id}]]
+[[dependencies.template_mod]]
 modId = "forge"
-type = "required"
-versionRange = "${forge_version_range}"
+mandatory = true
+versionRange = "[47,48)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.${mod_id}]]
+[[dependencies.template-mod]]
 modId = "minecraft"
-type = "required"
-versionRange = "${minecraft_version_range}"
+mandatory = true
+versionRange = "[1.20.1,1.21)"
 ordering = "NONE"
 side = "BOTH"

@@ -1,6 +1,6 @@
 package com.liyinghao558.template.event;
 
-import com.liyinghao558.template.TemplateConstants;
+import com.liyinghao558.template.common.TemplateConstants;
 import com.liyinghao558.template.client.NeoForgeClientEvents;
 
 import com.mojang.blaze3d.platform.InputConstants;

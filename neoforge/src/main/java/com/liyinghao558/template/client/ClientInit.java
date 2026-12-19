@@ -1,6 +1,6 @@
 package com.liyinghao558.template.client;
 
-import com.liyinghao558.template.TemplateConstants;
+import com.liyinghao558.template.common.TemplateConstants;
 
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;

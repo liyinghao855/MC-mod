@@ -1,7 +1,7 @@
 package com.liyinghao558.template.event;
 
-import com.liyinghao558.template.SmithingTableFlight;
-import com.liyinghao558.template.TemplateConstants;
+import com.liyinghao558.template.common.SmithingTableFlight;
+import com.liyinghao558.template.common.TemplateConstants;
 
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
