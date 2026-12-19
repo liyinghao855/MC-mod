@@ -4,10 +4,10 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod(TemplateMod.MOD_ID)
 public class TemplateMod {
-    public static final String MOD_ID = "template_mod";
+    public static final String MOD_ID = TemplateConstants.MOD_ID;
 
     public TemplateMod() {
-        System.out.println("站锻造台，给我飞起来 (Forge) 初始化中...");
+        System.out.println(TemplateConstants.MOD_NAME + " (Forge) 初始化中...");
         // 注册事件监听器等初始化操作
     }
 }

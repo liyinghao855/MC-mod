@@ -1,0 +1,123 @@
+plugins {
+	id 'com.gradleup.shadow' version '8.3.6'
+}
+
+architectury {
+	platformSetupLoomIde()
+	neoForge()
+}
+
+loom {
+	runs {
+		client {
+			client()
+			name "NeoForge Client"
+			runDir "run/client"
+			programArgs "--username", "Player1"
+		}
+		server {
+			server()
+			name "NeoForge Server"
+			runDir "run/server"
+		}
+	}
+}
+
+configurations {
+	common
+	shadowCommon // Don't use shadow from the shadow plugin since it conflicts with Loom.
+	compileClasspath.extendsFrom common
+	runtimeClasspath.extendsFrom common
+	developmentNeoForge.extendsFrom common
+}
+
+dependencies {
+	// NeoForge 平台
+	neoForge "net.neoforged:neoforge:${project.neoforge_version}"
+
+	// Common 模块
+	common(project(path: ":common", configuration: "namedElements")) { transitive false }
+	shadowCommon(project(path: ":common", configuration: "transformProductionNeoForge")) { transitive false }
+}
+
+shadowJar {
+	exclude "architectury.common.json"
+	configurations = [project.configurations.shadowCommon]
+	archiveClassifier.set("dev-shadow")
+
+	// 排除不需要的文件
+	exclude 'META-INF/versions/**'
+
+	// 强制更新 META-INF/services 里的类名
+	mergeServiceFiles()
+
+	// 排除 module-info.class 避免 JPMS 冲突
+	exclude 'module-info.class'
+}
+
+remapJar {
+	inputFile.set shadowJar.archiveFile
+	dependsOn shadowJar
+}
+
+jar {
+	archiveClassifier.set("dev")
+	from("${rootProject.projectDir}/LICENSE") {
+		rename { "${it}_${base.archivesName.get()}"}
+	}
+
+	manifest {
+		attributes([
+			'Specification-Title'     : 'Template Mod',
+			'Specification-Vendor'    : 'Template Author',
+			'Specification-Version'   : '1',
+			'Implementation-Title'    : project.name,
+			'Implementation-Version'  : project.version,
+			'Implementation-Vendor'   : 'Template Author'
+		])
+	}
+}
+
+tasks.named('processResources', ProcessResources).configure {
+	def replaceProperties = [
+		minecraft_version: rootProject.minecraft_version,
+		minecraft_version_range: '[1.21.1,1.22)',
+		neoforge_version: project.neoforge_version,
+		neoforge_version_range: '[21.1,)',
+		mod_id: 'template_mod',
+		mod_name: '站锻造台，给我飞起来',
+		mod_version: project.version,
+		mod_authors: 'liyinghao558',
+		mod_description: '站在锻造台上时获得飞行能力'
+	]
+
+	inputs.properties replaceProperties
+
+	filesMatching(['META-INF/neoforge.mods.toml']) {
+		expand replaceProperties
+	}
+}
+
+sourcesJar {
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	def commonSources = project(":common").sourcesJar
+	dependsOn commonSources
+	from commonSources.archiveFile.map { zipTree(it) }
+}
+
+components.java {
+	withVariantsFromConfiguration(project.configurations.shadowRuntimeElements) {
+		skip()
+	}
+}
+
+sourceSets {
+	main {
+		resources {
+			// 公共资源由 common 模块通过 shadow 合并
+			exclude 'pack.mcmeta'
+			exclude 'template_mod.mixins.json'
+			exclude 'assets/**'
+		}
+	}
+}

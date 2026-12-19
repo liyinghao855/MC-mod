@@ -1,8 +1,8 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.example.template.mixin",
-  "compatibilityLevel": "JAVA_17",
+  "package": "com.liyinghao558.template.mixin",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [],
   "client": [],
   "server": [],
